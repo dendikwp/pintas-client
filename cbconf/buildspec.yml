@@ -1,0 +1,28 @@
+version: 0.2
+env:
+  exported-variables:
+    - CODEBUILD_WEBHOOK_HEAD_REF
+phases:
+  pre_build:
+    commands:
+      - npm install --legacy-peer-deps
+  build:
+    commands:
+      - echo Build started on `date`
+      - echo Compiling
+      - npm run build
+
+  post_build:
+    commands:
+      - echo Build completed on `date`
+artifacts:
+  name: s3revision-{date}
+  files:
+    - public/**/*
+    - src/**/*
+    - package.json
+    - dist/**/*
+    - appspec.yml
+    - scripts/**/*
+    - index.html
+    - vite.config.js
